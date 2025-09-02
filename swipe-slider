@@ -1,0 +1,668 @@
+<section id="{{ section.id }}" class="ewrtwwwwwwwww">
+
+  <div class="product-slider-wrapper sdefrewrew">
+   
+    <div class="swiper product-slider page-width">
+        <div class="hudo-bottle-heading">
+    <p> {{ section.settings.heading1 }}{% if section.settings.image01 %} <img class="adqwewq" src="{{ section.settings.image01 | img_url: 'master' }}"> {% endif %} </p>
+      </div>
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+            
+          <div class="swiper-slide product-card{% if forloop.first %} first-slide{% endif %}{% if forloop.last %} last-slide{% endif %}">
+
+            {% if block.settings.badge %}
+              <div class="badge dynamic-badge">{{ block.settings.badge }}</div>
+            {% endif %}
+
+            {% if block.settings.best_seller != blank %}
+              <div class="best-seller-marquee" style="background-color:{{ section.settings.backgroundcolor }}">
+                <span style="color:{{ section.settings.body-text-best-seller }}">{{ block.settings.best_seller }}</span>
+              </div>
+            {% endif %}
+
+            {% if block.settings.image_url %}
+              <a href="{{ block.settings.image_url }}">
+            {% endif %}
+
+            <div class="product-image">
+              {% if block.settings.image %}
+                <img class="primary-image" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image_title | default: 'Image' }}">
+              {% endif %}
+
+              {% if block.settings.hover_image %}
+                <img class="hover-image" src="{{ block.settings.hover_image | image_url: width: 800 }}" alt="{{ block.settings.image_title | default: 'Image' }} - hover">
+              {% endif %}
+            </div>
+
+            <div class="product-text">
+                <div class="inner-content">
+              <h3 style="font-size:{{ section.settings.font_size_h3 }}px; color:{{ section.settings.body_text_h3 }}; font-weight:{{ section.settings.font_weight_h3 }};">{{ block.settings.image_title }}</h3>
+              <p class="desktop-desc" style="font-size:{{ section.settings.font_size_p }}px; color:{{ section.settings.body_text_p }}; font-weight:{{ section.settings.font_weight_paragraph }};">
+              {{ block.settings.image_description }}
+              </p>
+              <p class="mobile-desc" style="font-size:{{ section.settings.font_size_pm }}px !important; color:{{ section.settings.body_text_p }}; font-weight:{{ section.settings.font_weight_paragraph }};">
+              {{ block.settings.mobile_description }}
+              </p>
+              
+              {% if block.settings.show_button %}
+                <div class="image-button-wrapper">
+                  <a href="{{ block.settings.image_url }}" class="btn button cust-bg-color">{{ block.settings.button_text | default: 'Learn More' }}</a>
+                </div>
+              {% endif %}
+              </div>
+            </div>
+
+            {% if block.settings.image_url %}
+              </a>
+            {% endif %}
+
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Navigation -->
+      <div class="swiper-button-prev custom-arrow"></div>
+      <div class="swiper-button-next custom-arrow"></div>
+      <div class="swiper-scrollbar"></div>
+    </div>
+  </div>
+
+   {% if section.settings.button_link != blank %}
+    <div class="sdfsxxxd">
+            <a class="erwresxs" href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+    </div>
+          {% endif %}
+</section>
+
+<style>
+
+a.erwresxs {
+    display: inline-block;
+    background-color: #004aad;
+    color: #ffffff;
+    padding: 9px 42px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: 0.3s ease;
+    font-family: "FONTSPRING DEMO - Supera Gothic";
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    border-radius: 50px;
+    letter-spacing: normal;
+}
+.sdfsxxxd {
+    text-align: center;
+    margin-top: -19px;
+}
+#{{ section.id }} .cust-bg-color {
+  background-color: {{ section.settings.but-color }} !important;
+  color: {{ section.settings.btn-text-color }} !important; 
+}
+
+#{{ section.id }} .image-button-wrapper {
+    width: 80%;
+    margin: 12px 0px;
+}
+
+#{{ section.id }} .image-button-wrapper .btn {
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+#{{ section.id }} .inner-content {
+    min-height: 100px;
+}
+  
+#{{ section.id }} .oke-sr {
+    --oke-stars-foregroundColor: #de7357 !important;
+    --oke-stars-backgroundColor: #E5E5E5 !important;
+    --oke-stars-borderWidth: 0 !important;
+
+}
+ 
+  
+#{{ section.id }} .swiper.product-slider.page-width.swiper-initialized.swiper-horizontal.swiper-backface-hidden {
+  padding: 0 5rem;
+}
+  
+#{{ section.id }} .product-slider-wrapper {
+  position: relative;
+  margin: 0px auto;
+  padding-bottom: 0px;
+  max-width: 100%;
+  overflow: hidden;
+      margin-top: -75px;
+}
+
+#{{ section.id }} .product-image img {
+    max-width: 100%;
+    height: 320px;
+    display: block;
+    width: 100%;
+    transition: opacity 0.4s ease;
+    object-fit: cover;
+}
+.product-text {
+    display: none;
+}
+
+.product-slider .hudo-bottle-heading {
+    padding-left: 0!important;
+}
+.product-slider img.adqwewq {
+    margin-bottom: -7px!important;
+    padding-left: 5px!important;
+        width: 85px!important;
+}
+.product-slider .hudo-bottle-heading {
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 27px;
+    color: #004aad;
+    font-family: "FONTSPRING DEMO - Supera Gothic"!important;
+    font-weight: 600!important;
+    /* padding-inline: 37px; */
+    padding-right: 37px;
+    line-height: 22px;
+}
+#{{ section.id }} .swiper-slide.product-card {
+    cursor: pointer;
+}
+
+#{{ section.id }} .product-text {
+  padding-top: 10px;
+}
+
+#{{ section.id }} .custom-size {
+   margin-top: 5px;
+}
+  
+#{{ section.id }} .product-text h3 {
+      margin: 0;
+      line-height: 24px;
+  }
+  
+#{{ section.id }} .product-text p {
+ margin: 0;
+    line-height: 23px;
+    padding: 0px 0 0;
+}
+
+#{{ section.id }} .compare-price {
+  text-decoration: line-through;
+  color: #222264BF;
+}
+
+#{{ section.id }} .price {
+  margin-top: -1px !important;
+  margin-bottom: -4px !important;
+}
+
+#{{ section.id }} .dynamic-badge,
+#{{ section.id }} .best-seller-marquee {
+  padding: 4px 8px;
+  display: inline-block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  color:#fff;
+  z-index:1;
+}
+
+#{{ section.id }} .swiper-button-next,
+#{{ section.id }} .swiper-button-prev {
+  color: #000;
+}
+#{{ section.id }} .product-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.oke-sr-count.oke-sr-count--brackets {
+    font-size: 12px;
+}
+
+#{{ section.id }} .hover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+#{{ section.id }} .product-card:hover .hover-image {
+  opacity: 1;
+}
+
+#{{ section.id }} .product-card:hover .primary-image {
+  opacity: 2;
+}
+  #{{ section.id }}  .oke-sr-count.oke-sr-count--brackets:after {
+    content: ' '!important;
+}
+ #{{ section.id }}  .oke-sr-count.oke-sr-count--brackets:before {
+    content: ''!important;
+}
+.swiper-slide a {
+    text-decoration: none!important;
+}
+ #{{ section.id }}  .oke-sr-count.oke-sr-count--brackets:after {
+    color: #222264!important;
+}
+
+.swiper {
+  width: 100%;
+  height: auto;
+}
+.swiper-wrapper {
+  display: flex;
+}
+.swiper-slide {
+  flex-shrink: 0;
+}
+.swiper-scrollbar-drag {
+    display: block!important;
+}
+.swiper.product-slider.page-width.swiper-initialized.swiper-horizontal.swiper-free-mode.swiper-backface-hidden {
+    padding-bottom: 21px!important;
+}
+.swiper-horizontal>.swiper-scrollbar, .swiper-scrollbar.swiper-scrollbar-horizontal {
+    position: absolute;
+    left: var(--swiper-scrollbar-sides-offset,5%)!important;
+    bottom: var(--swiper-scrollbar-bottom,4px)!important;
+    top: var(--swiper-scrollbar-top,auto);
+    z-index: 50;
+    height: var(--swiper-scrollbar-size,4px)!important;
+    width: calc(100% - 3 * var(--swiper-scrollbar-sides-offset,3%))!important;
+}
+.ewrtwwwwwwwww {
+display:none;
+}
+@media only screen and (max-width: 767px) {
+ .swiper-horizontal>.swiper-scrollbar, .swiper-scrollbar.swiper-scrollbar-horizontal {
+    position: absolute;
+    left: var(--swiper-scrollbar-sides-offset,0%)!important;
+    bottom: var(--swiper-scrollbar-bottom,4px)!important;
+    top: var(--swiper-scrollbar-top,auto);
+    z-index: 50;
+    height: var(--swiper-scrollbar-size,4px)!important;
+    width: calc(100% - 3 * var(--swiper-scrollbar-sides-offset,3%))!important;
+}
+.ewrtwwwwwwwww {
+display:block;
+}
+}
+@media (max-width: 767px) {
+
+#{{ section.id }} .product-image img {
+  height: auto !important;
+}
+
+  
+  /* #{{ section.id }}  .oke-sr-count.oke-sr-count--brackets:after {
+    content: ' Reviews'!important;
+} */
+  #{{ section.id }} .swiper-button-prev,
+  #{{ section.id }} .swiper-button-next {
+    display: none;
+  }
+
+  #{{ section.id }} .swiper-scrollbar {
+    height: 2px!important;
+    background: #eee;
+    border-radius: 10px;
+    margin: 0px auto 0;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    display: block;
+  }
+
+  #{{ section.id }} .swiper-scrollbar-drag {
+    background: #004aad;
+    border-radius: 10px;
+     display: block;
+  }
+
+  #{{ section.id }} .swiper-wrapper {
+    cursor: grab;
+  }
+
+#{{ section.id }} .product-card {
+    padding-bottom: 0px;
+  }
+#{{ section.id }} .swiper.product-slider.page-width.swiper-initialized.swiper-horizontal.swiper-backface-hidden {
+  padding: 0 20px;
+}
+#{{ section.id }}  .product-text h3 {
+    margin: 0;
+    line-height: 28px;
+    font-size: 18px!important;
+}
+ #{{ section.id }} .product-text p {
+    margin: 0;
+    line-height: 23px;
+    padding: 4px 0 0!important;
+    font-size: 16px!important;
+}
+}
+  
+@media (max-width: 400px) {
+   #{{ section.id }} .product-text p{
+   font-size: 18px !important;
+        line-height: 26px;
+        padding-top: 6px;
+}
+
+  #{{ section.id }} .price span {
+   font-size: 14px !important;
+        margin-top: -5px;
+}
+
+  #{{ section.id }} .price  {  
+    padding: 6px 0 0;
+    margin:0 !important;
+}
+  #{{ section.id }}.product-text {
+    padding-top: 10px;
+}
+   #{{ section.id }} .product-text h3{
+  line-height: 1.25;
+   }
+ #{{ section.id }} svg {
+       display: inline-block;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.2em;
+    white-space: nowrap;
+    vertical-align: middle;
+   height:16px!important;
+}
+   #{{ section.id }} .custom-size {
+    margin-top: -4px;
+}
+
+   #{{ section.id }} s.product-text h3 {
+    margin-bottom: -5px!important;
+}
+.swiper-wrapper {
+    padding-bottom: 25px;
+}
+}
+
+  
+</style>
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const swiper = new Swiper('.product-slider', {
+    slidesPerView: 4,
+    spaceBetween: 22,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    scrollbar: {
+      el: '.swiper-scrollbar',
+      draggable: true
+    },
+    freeMode: true,
+    breakpoints: {
+      0: {
+        slidesPerView: 1.1,
+        spaceBetween: 26
+      },
+      768: {
+        slidesPerView: 2.2,
+        spaceBetween: 22
+      },
+      1025: {
+        slidesPerView: 3.2,
+        spaceBetween: 22
+      },
+      1200: {   // 👈 1450 ke baad override karega
+        slidesPerView: 4,
+        spaceBetween: 22
+      }
+    }
+  });
+});
+</script>
+
+
+
+{% schema %}
+{
+  "name": "Image Swiper Slider",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading1",
+      "label": "Heading Text"
+     
+    },
+    {
+      "type": "image_picker",
+      "id": "image01",
+      "label": "After Heading Image"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop All"
+    },
+    {
+      "type": "color",
+      "id": "but-color",
+      "label": "Button Background Color",
+      "default": "#004aad"
+    },
+    {
+      "type": "color",
+      "id": "btn-text-color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "backgroundcolor",
+      "label": "Badge Background Color",
+      "default": "#004aad"
+    },
+    {
+      "type": "color",
+      "id": "body-text-best-seller",
+      "label": "Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size_h3",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "body_text_h3",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_h3",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600",
+      "label": "Title Font Weight"
+    },
+    {
+      "type": "range",
+      "id": "font_size_p",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Font Size (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "font_size_pm",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description Font Size (Mobile)",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "body_text_p",
+      "label": "Description Color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "font_weight_paragraph",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "600",
+          "label": "Semi Bold"
+        }
+      ],
+      "default": "400",
+      "label": "Description Font Weight"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_slide",
+      "name": "Image Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Main Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "hover_image",
+          "label": "Hover Image (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "image_title",
+          "label": "Image Title"
+        },
+        {
+          "type": "textarea",
+          "id": "image_description",
+          "label": "Image Description (Desktop)"
+        },
+        {
+          "type": "textarea",
+          "id": "mobile_description",
+          "label": "Image Description (Mobile)"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "Image Link URL"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge Text (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "best_seller",
+          "label": "Best Seller Text (Optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_button",
+          "label": "Show Button",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Learn More"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Swiper Slider",
+      "blocks": [
+        {
+          "type": "image_slide"
+        },
+        {
+          "type": "image_slide"
+        },
+        {
+          "type": "image_slide"
+        },
+        {
+          "type": "image_slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
